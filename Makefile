@@ -16,7 +16,7 @@ iso: kernel
 	grub-mkrescue -o build/star-os.iso /tmp/cit211-iso
 
 run: iso
-	qemu-system-x86_64 -cdrom build/star-os.iso
+	qemu-system-x86_64 -display sdl -cdrom build/star-os.iso
 
 clean:
 	rm -rf build/*.o build/kernel.elf

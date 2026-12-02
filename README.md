@@ -72,7 +72,7 @@ make all
 # Build the GRUB bootable ISO (also rebuilds the kernel)
 make iso
 
-# Boot the ISO in QEMU
+# Boot the ISO in QEMU using SDL (avoids the GTK/GLib display backend)
 make run
 ```
 
@@ -82,15 +82,21 @@ The generated files are:
 - Application binaries: `user/apps/build/`
 - Bootable image: `build/star-os.iso`
 
-To run the kernel in a graphical QEMU window, start it directly with:
+To run the kernel in a graphical QEMU window without `make`, use:
 
 ```sh
-qemu-system-x86_64 -cdrom build/star-os.iso
+qemu-system-x86_64 -display sdl -cdrom build/star-os.iso
 ```
 
-The top-level `make run` uses QEMU's default display. Close QEMU to shut down
-the emulator. The shell's `exit` command currently halts the guest CPU rather
-than requesting a QEMU power-off.
+If SDL is unavailable but you want to use a terminal, try QEMU's curses
+backend from a terminal window:
+
+```sh
+qemu-system-x86_64 -display curses -cdrom build/star-os.iso
+```
+
+Close QEMU to shut down the emulator. The shell's `exit` command currently
+halts the guest CPU rather than requesting a QEMU power-off.
 
 To build only the standalone applications:
 
