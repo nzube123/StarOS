@@ -1,5 +1,5 @@
 #!/bin/bash
-# CIT211 OS Kernel Build Script
+# Star OS Kernel Build Script
 set -e
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"

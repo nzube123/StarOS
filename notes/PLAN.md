@@ -1,4 +1,4 @@
-# CIT211 OS BUILD PLAN
+# STAR OS BUILD PLAN
 
 ## Goal
 Build a complete, functional operating system that can actually download and run apps (not just hello world).

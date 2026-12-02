@@ -13,10 +13,10 @@ iso: kernel
 	mkdir -p /tmp/cit211-iso/boot/grub
 	cp build/kernel.elf /tmp/cit211-iso/boot/kernel.elf
 	cp boot/grub/grub.cfg /tmp/cit211-iso/boot/grub/grub.cfg
-	grub-mkrescue -o build/cit211-os.iso /tmp/cit211-iso
+	grub-mkrescue -o build/star-os.iso /tmp/cit211-iso
 
 run: iso
-	qemu-system-x86_64 -cdrom build/cit211-os.iso
+	qemu-system-x86_64 -cdrom build/star-os.iso
 
 clean:
 	rm -rf build/*.o build/kernel.elf

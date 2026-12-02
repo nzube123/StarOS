@@ -22,7 +22,7 @@ void kernelmain(uint32_t magic, uint32_t addr) {
     con_clear(&io);
     con_print(&io, "=========================================", COLOR_LIGHTGREEN);
     con_putchar(&io, 10, COLOR_WHITE);
-    con_print(&io, "  CIT211 OPERATING SYSTEM KERNEL", COLOR_WHITE);
+    con_print(&io, "  STAR OS KERNEL", COLOR_WHITE);
     con_putchar(&io, 10, COLOR_WHITE);
     con_print(&io, "  Build 2026 - Copyright", COLOR_LIGHTBLUE);
     con_putchar(&io, 10, COLOR_WHITE);
@@ -60,7 +60,7 @@ void shell(ProcTable *pt, FileSystem *fs, MemoryManager *mm, IOState *io) {
     char cmd[MAX_LINE];
     char arg[MAX_LINE];
     while (1) {
-        con_print(io, "CIT211OS> ", COLOR_LIGHTGREEN);
+        con_print(io, "StarOS> ", COLOR_LIGHTGREEN);
         uint64_t len = 0;
         while (len < MAX_LINE - 1) {
             uint8_t sc = con_readkey(io);
